@@ -51,12 +51,6 @@ int getInt();
 void checkSide(const double value);
 
 /**
- * @brief проверяет, что выбор пользователя корректен
- * @param choice - выбранный пункт
- */
-void checkChoice(const int choice);
-
-/**
  * @brief точка входа в программу
  * @return 0, если программа выполнена корректно, иначе не 0
  */
@@ -74,10 +68,9 @@ int main()
     double height = getDouble();
     checkSide(height);
 
-    printf("\nChoose: 1 - Volume, 2 - Area: ");
+    printf("\nChoose: %d - Volume, %d - Area: ", VOLUME, AREA);
     int choice = getInt();
-    checkChoice(choice);
-
+    
     switch (choice)
     {
     case VOLUME:
@@ -129,15 +122,6 @@ int getInt()
 void checkSide(const double value)
 {
     if (value <= 0)
-    {
-        printf("Error");
-        exit(1);
-    }
-}
-
-void checkChoice(const int choice)
-{
-    if (choice != VOLUME && choice != AREA)
     {
         printf("Error");
         exit(1);
