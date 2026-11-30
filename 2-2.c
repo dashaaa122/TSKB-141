@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <math.h>
-#include <float.h>
 #include <stdlib.h>
 
 /**
@@ -64,14 +63,6 @@ double calculate_y(const double x)
     {
         // Ветвь 1: x > 1
         // y = a * lg(x) + sqrt(|x|)
-        
-        // Проверка ОДЗ логарифма (хотя при x > 1 она выполняется автоматически)
-        if (x <= 0) 
-        {
-             printf("ошибка: аргумент логарифма должен быть положительным\n");
-             exit(1);
-        }
-
         // Для модуля используем fabs() (так как x - double).
         y = a * log10(x) + sqrt(fabs(x));
     }
