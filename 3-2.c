@@ -101,7 +101,7 @@ double sumN(const int n)
     double a = 1.0; 
     double result = 0.0;
     
-    for (int i = 0; i < n; i++)
+    for (int i = 0; i <= n; i++)
     {
         result += a;
         a *= getCoef(i);
@@ -129,8 +129,6 @@ double sumE(const double e)
         result += a;
         a *= getCoef(i);
         i++;
-        
-        if (i > 100000) break; 
     }
     return result;
 }
