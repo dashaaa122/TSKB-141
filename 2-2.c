@@ -28,7 +28,6 @@ double calculate_y(const double x);
  */
 int main()
 {
-    
     printf("параметр a = 0.9 (задан константой в условии)\n\n");
 
     printf("введите значение x: ");
@@ -57,21 +56,16 @@ double getDouble()
 double calculate_y(const double x)
 {
     const double a = 0.9; // Параметр из задания
-    double y = 0.0;
 
     if (x > 1)
     {
         // Ветвь 1: x > 1
         // y = a * lg(x) + sqrt(|x|)
         // Для модуля используем fabs() (так как x - double).
-        y = a * log10(x) + sqrt(fabs(x));
-    }
-    else
-    {
-        // Ветвь 2: x <= 1
-        // y = 2a * cos(x) + 3x^2
-        y = 2 * a * cos(x) + 3 * x * x;
+        return a * log10(x) + sqrt(fabs(x));
     }
 
-    return y;
+    // Ветвь 2: x <= 1
+    // y = 2a * cos(x) + 3x^2
+    return 2 * a * cos(x) + 3 * x * x;
 }
